@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Сообщество BAR MNG — сеть связей">
+  <defs>
+    <radialGradient id="g" cx=".5" cy=".5" r=".6">
+      <stop offset="0" stop-color="#CD0253" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#CD0253" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="#121212"/>
+  <circle cx="400" cy="300" r="290" fill="url(#g)"/>
+  <g fill="none" stroke="#2a2a2a" stroke-width="1">
+    <path d="M0 150h800M0 300h800M0 450h800M200 0v600M400 0v600M600 0v600"/>
+  </g>
+  <g fill="none" stroke="#ffffff" stroke-opacity=".3" stroke-width="2">
+    <path d="M150 170L360 120L580 200L670 370L470 480L220 450Z"/>
+    <path d="M360 120L420 320L220 450M580 200L420 320L670 370M150 170L420 320"/>
+  </g>
+  <g fill="#ffffff">
+    <circle cx="150" cy="170" r="15"/>
+    <circle cx="360" cy="120" r="12"/>
+    <circle cx="580" cy="200" r="18"/>
+    <circle cx="670" cy="370" r="12"/>
+    <circle cx="470" cy="480" r="15"/>
+    <circle cx="220" cy="450" r="11"/>
+  </g>
+  <g fill="#ffffff" opacity=".22">
+    <circle cx="150" cy="170" r="36"/>
+    <circle cx="580" cy="200" r="42"/>
+    <circle cx="470" cy="480" r="36"/>
+  </g>
+  <circle cx="420" cy="320" r="64" fill="#CD0253"/>
+  <circle cx="420" cy="320" r="86" fill="none" stroke="#FF3D7F" stroke-width="1.5" stroke-dasharray="4 8"/>
+  <text x="420" y="331" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="30" letter-spacing="1" fill="#ffffff">MNG</text>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="13" letter-spacing="3" fill="#ffffff" opacity=".5">
+    <text x="60" y="560">БИЗНЕС</text>
+    <text x="205" y="560">ЛЮДИ</text>
+    <text x="330" y="560">БОРЩ</text>
+  </g>
+  <circle cx="186" cy="556" r="3" fill="#CD0253"/>
+  <circle cx="310" cy="556" r="3" fill="#CD0253"/>
+</svg>

@@ -1,0 +1,24 @@
+.cover{display:grid;grid-template-columns:55fr 45fr;gap:14px;padding-block:22px 46px}
+.intro,.panorama,.routes>*{border-radius:26px;overflow:hidden;position:relative}
+.intro{background:#f2f5f4;padding:clamp(24px,4vw,86px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:clamp(440px,38vw,720px)}
+.cover small,#stream small{display:block;font:600 clamp(10px,.8vw,14px)/1.4 Arial;letter-spacing:.09em}
+.intro h1{font:900 min(9.3vw,155px)/1 Arial;letter-spacing:-.08em;margin: .37em 0 .18em -.05em;color:#111817}
+.intro h1 span{color:#00bfb9}
+.intro p{font:500 clamp(22px,2.4vw,46px)/1.12 Arial;letter-spacing:-.045em}
+.air{background:#101717;color:white;padding:17px 24px;border-radius:60px;margin-top:40px;font-weight:600}
+.air span{color:#67efe6;margin-left:14px}
+.panorama img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:center 61%;transition:transform 1s}
+.panorama:hover img{transform:scale(1.035)}
+.routes{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.routes>*{text-align:left;background:#e6ece9;color:#111;padding:26px;font:600 clamp(20px,2.1vw,40px)/1.1 Arial;letter-spacing:-.04em;transition:transform .25s}
+.routes small{margin-bottom:38px}
+.routes>*:after{content:'↗';position:absolute;right:24px;top:18px;font-weight:400}
+.routes button:first-of-type{background:#102222;color:#68f2e7}
+.routes button:last-child{background:#65eee0}
+.routes>*:hover{transform:translateY(-4px)}
+#stream{margin:auto;padding:36px;border:none;border-radius:24px;width:min(92vw,480px);color:#102222}
+#stream::backdrop{background:#071918aa}
+#stream form{float:right;font-size:26px}
+#stream h2,#stream p{margin:22px 0;line-height:1.3}
+@media(max-width:760px){.cover,.routes{grid-template-columns:1fr;gap:10px}.intro{min-height:0;padding:28px 20px}.intro h1{font-size:16vw}.air{margin-top:24px}.panorama{height:32vh}.routes>*{padding:18px 22px}.routes small{margin-bottom:9px}}
+#roots h2.display{line-height:1.2;letter-spacing:.005em;margin-block:12px 20px} #roots h2.display em{line-height:inherit}

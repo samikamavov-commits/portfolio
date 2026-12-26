@@ -1,0 +1,97 @@
+/* ============================================================
+   ROGARD · motion
+   Сдержанная кинематографичность: маски, параллакс, счётчики.
+   Все эффекты отключаются при prefers-reduced-motion.
+   ============================================================ */
+
+/* --- появление при скролле (IntersectionObserver: .is-in) --- */
+.js .reveal { opacity: 0; transform: translateY(22px); transition: opacity var(--t-slow) var(--ease-out), transform var(--t-slow) var(--ease-out); }
+.js .reveal.is-in { opacity: 1; transform: none; }
+.js .reveal[data-delay="1"] { transition-delay: .08s; }
+.js .reveal[data-delay="2"] { transition-delay: .16s; }
+.js .reveal[data-delay="3"] { transition-delay: .24s; }
+
+/* --- строки выезжают из-под маски --- */
+.mask-line { display: block; overflow: hidden; padding-bottom: .04em; }
+.mask-line > span { display: block; transform: translateY(110%); transition: transform .85s var(--ease-out); }
+.is-in .mask-line > span, .mask-line.is-in > span { transform: none; }
+.mask-line[data-delay="1"] > span { transition-delay: .09s; }
+.mask-line[data-delay="2"] > span { transition-delay: .18s; }
+.mask-line[data-delay="3"] > span { transition-delay: .27s; }
+
+/* --- буквы/слова по одной --- */
+.js .stagger > * { opacity: 0; transform: translateY(18px); transition: opacity .6s var(--ease-out), transform .6s var(--ease-out); }
+.js .stagger.is-in > * { opacity: 1; transform: none; }
+.stagger > *:nth-child(2) { transition-delay: .07s; }
+.stagger > *:nth-child(3) { transition-delay: .14s; }
+.stagger > *:nth-child(4) { transition-delay: .21s; }
+.stagger > *:nth-child(5) { transition-delay: .28s; }
+.stagger > *:nth-child(6) { transition-delay: .35s; }
+
+/* --- огромный словесный логотип с фото/видео внутри букв --- */
+.wordmark {
+  font-family: var(--f-sans); font-weight: 800; text-transform: uppercase;
+  font-size: var(--fs-mega); line-height: .74; letter-spacing: -.045em;
+  color: #141414; background-color: #141414;
+  background-image: linear-gradient(180deg, rgba(0, 0, 0, .02), rgba(0, 0, 0, .28)), url('../assets/svg/hero-fill.svg');
+  background-size: cover; background-position: 50% 42%;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: wm-drift 26s ease-in-out infinite alternate;
+  user-select: none;
+}
+
+@keyframes wm-drift { from { background-position: 50% 36%; } to { background-position: 50% 56%; } }
+
+/* --- параллакс: JS выставляет --py --- */
+[data-parallax] { transform: translate3d(0, var(--py, 0px), 0); will-change: transform; }
+
+/* --- счётчик --- */
+.counter { font-variant-numeric: tabular-nums; }
+
+/* --- бегущая строка экосистемы --- */
+.marquee { overflow: hidden; }
+.marquee__track { display: flex; gap: 0; width: max-content; animation: marquee 32s linear infinite; }
+.marquee:hover .marquee__track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* --- курсор-«смотреть» --- */
+.cursor-dot {
+  position: fixed; left: 0; top: 0; z-index: 200; pointer-events: none;
+  width: 84px; height: 84px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--c-accent); color: #fff;
+  font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+  transform: translate(-50%, -50%) scale(0); opacity: 0;
+  transition: transform .28s var(--ease-out), opacity .2s ease;
+}
+.cursor-dot.is-visible { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+@media (hover: none), (pointer: coarse) { .cursor-dot { display: none; } }
+
+/* --- шторка перехода между страницами --- */
+.page-curtain {
+  position: fixed; inset: 0; z-index: 300; background: #fff;
+  display: grid; place-items: center;
+  clip-path: inset(0 0 100% 0); transition: clip-path .6s var(--ease-in-out);
+  pointer-events: none;
+}
+.page-curtain.is-active { clip-path: inset(0 0 0 0); pointer-events: all; }
+
+/* --- таймер: перекидные цифры --- */
+.cd__digit { display: inline-block; transition: transform .3s var(--ease-out), opacity .3s ease; }
+.cd__digit.is-flip { transform: translateY(-40%); opacity: 0; }
+
+/* --- пульс «live» --- */
+.live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c-accent); animation: pulse 1.8s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(205, 2, 83, .45); } 50% { box-shadow: 0 0 0 7px rgba(205, 2, 83, 0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .wordmark { animation: none; }
+  .marquee__track { animation: none; }
+  .live-dot { animation: none; }
+  .js .reveal, .js .stagger > * { opacity: 1; transform: none; transition: none; }
+  .mask-line > span { transform: none; transition: none; }
+  [data-parallax] { transform: none; }
+  .page-curtain { transition: none; }
+}
