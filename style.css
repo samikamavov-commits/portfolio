@@ -180,3 +180,4 @@ article h2{font-size:18px}.address{font-size:14px}.contact{margin:50px auto}
 
 .cover.rograd::after{content:"РОГРАД";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font:bold clamp(28px,4vw,54px)/1 Arial,sans-serif;letter-spacing:-.05em;background:linear-gradient(170deg,#160f0420,#140b0366);text-shadow:0 3px 20px #0006}
 .cover.rograd::before{content:"ДЕМО";position:absolute;z-index:1;top:14px;left:14px;color:#15110c;background:#ff923b;padding:6px 10px;border-radius:20px;font:bold 11px/1.1 Arial,sans-serif;letter-spacing:.08em}
+.project .visit{margin:16px 12px 0;color:#ff994c;font-size:15px;font-weight:700}.project:hover .visit{text-decoration:underline;text-underline-offset:4px}

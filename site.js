@@ -57,22 +57,30 @@ if($('.hero')){
   const modal=$('dialog')
   $('.close').onclick=()=>modal.close()
   modal.onclick=e=>{if(e.target===modal)modal.close()}
+  const cards=document.createDocumentFragment()
   for(const p of profile.projects){
-    const btn=el('button','project')
+    const btn=el(p.url?'a':'button','project')
+    if(p.url){
+      btn.href=p.url
+      btn.target='_blank'
+      btn.rel='noopener noreferrer'
+      btn.title=p.text
+    }
     const name=el('strong','',p.title)
     name.append(el('span','','↗'))
     btn.append(cover(p),name,el('span','type',p.type),tags(p))
-    btn.onclick=()=>{
+    if(p.url) btn.append(el('span','visit','Открыть сайт ↗'))
+    else btn.onclick=()=>{
       const title=el('h2','',p.title)
       title.id='project-title'
       const info=el('div','info')
       info.append(title,tags(p),el('p','',p.text))
-      if(p.url) info.append(link(p.url,'Открыть проект'))
       $('.content').replaceChildren(cover(p),info)
       modal.showModal()
     }
-    $('.cards').append(btn)
+    cards.append(btn)
   }
+  $('.cards').replaceChildren(cards)
 }else if($('.channels')){
   const icons=['<path d="M2 11 22 3l-4 18-7-6-4 3 1-5 10-7-12 6Z" fill="currentColor"/>','<rect x="2" y="5" width="20" height="14" rx="3"/><path d="m3 7 9 6 9-6"/>','<path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/>','<path d="M4 4h16q2 0 2 3v9q0 3-3 3H9l-6 3V7Q3 4 4 4Z M8 11h.5m6.5 0h.5"/>']
   let timer
